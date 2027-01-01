@@ -29,21 +29,22 @@
     <a class="brand" href="/en/"><img src="/img/icon-192.png" alt="Bumpy Wizards" width="44" height="44"></a>
     <a class="lang" href="/" hreflang="pt-BR" lang="pt-BR">Português</a>
   </nav>
-  <div class="hero-title">
+  <div class="hero-copy">
     <h1 class="outlined long">Bumpy Wizards</h1>
     <span class="tag">Magic Brawl</span>
-  </div>
-  <div class="hero-copy">
     <p class="lead">Five silly wizards, one shrinking arena and lava all around. Push everyone off and be the last one standing!</p>
     <a class="button" href="https://play.google.com/store/apps/details?id=com.maguinhos.game&amp;hl=en">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
       <span><small>Free on</small>Google Play</span>
     </a>
-    <p class="facts">Free · No ads · No loot boxes</p>
+    <p class="facts">Free, with no ads and no loot boxes.</p>
   </div>
-  <div class="lava" aria-hidden="true">
+  <div class="stage">
+    <img src="/img/key-art.webp" srcset="/img/key-art-small.webp 900w, /img/key-art.webp 1920w" sizes="100vw" alt="The five wizards cheering on the stone arena, with castles and a rainbow behind them" width="1920" height="1080">
+    <div class="lava" aria-hidden="true">
     <svg class="back" viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V70 H0Z"/></svg>
     <svg class="front" viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 42 Q200 16 400 42 T800 42 T1200 42 T1600 42 T2000 42 T2400 42 V70 H0Z"/></svg>
+    </div>
   </div>
 </header>
 
@@ -51,7 +52,6 @@
   <section id="how-to-play">
     <div class="wrap how">
       <div>
-        <span class="kicker">How to play</span>
         <h2>No perfect aim needed</h2>
         <ol class="steps">
           <li><span class="step-n">1</span><div><h3>Walk around</h3><p>One finger on the joystick and you're set. Dodge spells and find the best spot.</p></div></li>
@@ -63,26 +63,24 @@
     </div>
   </section>
 
-  <section id="wizards" class="wizards-bg">
+  <section id="wizards" class="roster-bg">
     <div class="wrap">
-      <span class="kicker">Pick your wizard</span>
       <h2>Five ways to push</h2>
       <p class="intro">Easy wizards to start with, and tricky ones for players who like a challenge.</p>
-      <div class="wizards">
-        <article class="wizard" style="--c:#e8641b"><img src="/img/pyromancer.webp" alt="Pyromancer, with an orange hat and a flame in hand" width="288" height="288" loading="lazy"><div><h3>Pyromancer</h3><p class="role">Easy to learn</p><p>Pushes hard from afar with fireballs and meteors.</p></div></article>
-        <article class="wizard" style="--c:#3f9a3a"><img src="/img/guardian.webp" alt="Guardian, with a castle tower helmet" width="288" height="288" loading="lazy"><div><h3>Guardian</h3><p class="role">Defense</p><p>Heavy and steady. Takes the hits and pushes right back.</p></div></article>
-        <article class="wizard" style="--c:#1f9bb0"><img src="/img/storm.webp" alt="Storm, in a blue hood with lightning bolts" width="288" height="288" loading="lazy"><div><h3>Storm</h3><p class="role">Speed</p><p>Quick and slippery. Knocks others into the lava from angles nobody expects.</p></div></article>
-        <article class="wizard" style="--c:#7a3fc0"><img src="/img/chrono.webp" alt="Chronomancer, in a purple top hat with a clock" width="288" height="288" loading="lazy"><div><h3>Chronomancer</h3><p class="role">Control</p><p>Swaps places, rewinds time and pulls everyone to the middle.</p></div></article>
-        <article class="wizard" style="--c:#d63f8c"><img src="/img/illusionist.webp" alt="Illusionist, with star glasses and a pink top hat" width="288" height="288" loading="lazy"><div><h3>Illusionist</h3><p class="role">Tricks</p><p>Clones, mines and mirrors. Nobody knows what comes next.</p></div></article>
-      </div>
+      <ul class="roster">
+        <li style="--c:#e8641b"><img src="/img/pyromancer.webp" alt="Pyromancer, with an orange hat and a flame in hand" width="288" height="288" loading="lazy"><h3>Pyromancer</h3><p class="role">Easy to learn</p><p>Pushes hard from afar with fireballs and meteors.</p></li>
+        <li style="--c:#3f9a3a"><img src="/img/guardian.webp" alt="Guardian, with a castle tower helmet" width="288" height="288" loading="lazy"><h3>Guardian</h3><p class="role">Defense</p><p>Heavy and steady. Takes the hits and pushes right back.</p></li>
+        <li style="--c:#1f9bb0"><img src="/img/storm.webp" alt="Storm, in a blue hood with lightning bolts" width="288" height="288" loading="lazy"><h3>Storm</h3><p class="role">Speed</p><p>Quick and slippery. Knocks others into the lava from angles nobody expects.</p></li>
+        <li style="--c:#7a3fc0"><img src="/img/chrono.webp" alt="Chronomancer, in a purple top hat with a clock" width="288" height="288" loading="lazy"><h3>Chronomancer</h3><p class="role">Control</p><p>Swaps places, rewinds time and pulls everyone to the middle.</p></li>
+        <li style="--c:#d63f8c"><img src="/img/illusionist.webp" alt="Illusionist, with star glasses and a pink top hat" width="288" height="288" loading="lazy"><h3>Illusionist</h3><p class="role">Tricks</p><p>Clones, mines and mirrors. Nobody knows what comes next.</p></li>
+      </ul>
     </div>
   </section>
 
   <section id="modes">
     <div class="wrap modes">
-      <div class="shot tilt-left"><img src="/img/en-3.webp" alt="A match on the Islands: grass islands linked by bridges in the sea" width="1280" height="720" loading="lazy"></div>
+      <div class="shot"><img src="/img/en-3.webp" alt="A match on the Islands: grass islands linked by bridges in the sea" width="1280" height="720" loading="lazy"></div>
       <div>
-        <span class="kicker">Modes and arenas</span>
         <h2>Every match is different</h2>
         <h3 class="small">6 modes</h3>
         <ul class="chips">
@@ -113,15 +111,14 @@
 
   <section id="parents" class="parents-bg">
     <div class="wrap">
-      <span class="kicker">For parents</span>
       <h2>Made for kids to play safely</h2>
       <p class="intro">Outfits only change the look: nobody gets stronger by paying.</p>
-      <div class="promises">
-        <div class="promise"><div class="icon" aria-hidden="true">🚫</div><h3>No ads</h3><p>No ads during matches or anywhere else.</p></div>
-        <div class="promise"><div class="icon" aria-hidden="true">🤐</div><h3>No chat</h3><p>Players can't talk to each other, by text or voice.</p></div>
-        <div class="promise"><div class="icon" aria-hidden="true">🎁</div><h3>No loot boxes</h3><p>Nothing is random. You always know what you're buying.</p></div>
-        <div class="promise"><div class="icon" aria-hidden="true">🔒</div><h3>Parent password</h3><p>Every purchase asks for the Parents' area password.</p></div>
-      </div>
+      <ul class="checks">
+        <li><div><h3>No ads</h3><p>No ads during matches or anywhere else.</p></div></li>
+        <li><div><h3>No chat</h3><p>Players can't talk to each other, by text or voice.</p></div></li>
+        <li><div><h3>No loot boxes</h3><p>Nothing is random. You always know what you're buying.</p></div></li>
+        <li><div><h3>Parent password</h3><p>Every purchase asks for the Parents' area password.</p></div></li>
+      </ul>
       <p class="more">The game never asks for a real name, email or age. <a href="/en/privacy/">Read the privacy policy</a>.</p>
     </div>
   </section>

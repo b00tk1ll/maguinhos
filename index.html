@@ -29,21 +29,22 @@
     <a class="brand" href="/"><img src="/img/icon-192.png" alt="Maguinhos" width="44" height="44"></a>
     <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
   </nav>
-  <div class="hero-title">
+  <div class="hero-copy">
     <h1 class="outlined">Maguinhos</h1>
     <span class="tag">O chão é lava!</span>
-  </div>
-  <div class="hero-copy">
     <p class="lead">Cinco magos malucos, uma arena que encolhe e muita lava em volta. Empurre todo mundo para fora e seja o último de pé!</p>
     <a class="button" href="https://play.google.com/store/apps/details?id=com.maguinhos.game">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
       <span><small>Baixe grátis na</small>Google Play</span>
     </a>
-    <p class="facts">Grátis · Sem anúncios · Sem caixas surpresa</p>
+    <p class="facts">Grátis, sem anúncios e sem caixas surpresa.</p>
   </div>
-  <div class="lava" aria-hidden="true">
+  <div class="stage">
+    <img src="/img/key-art.webp" srcset="/img/key-art-small.webp 900w, /img/key-art.webp 1920w" sizes="100vw" alt="Os cinco magos comemorando na arena de pedra, com castelos e um arco-íris ao fundo" width="1920" height="1080">
+    <div class="lava" aria-hidden="true">
     <svg class="back" viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V70 H0Z"/></svg>
     <svg class="front" viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 42 Q200 16 400 42 T800 42 T1200 42 T1600 42 T2000 42 T2400 42 V70 H0Z"/></svg>
+    </div>
   </div>
 </header>
 
@@ -51,7 +52,6 @@
   <section id="como-jogar">
     <div class="wrap how">
       <div>
-        <span class="kicker">Como se joga</span>
         <h2>Não precisa de mira perfeita</h2>
         <ol class="steps">
           <li><span class="step-n">1</span><div><h3>Ande pela arena</h3><p>Um dedo no joystick e pronto. Fuja das magias e procure o melhor lugar.</p></div></li>
@@ -63,26 +63,24 @@
     </div>
   </section>
 
-  <section id="magos" class="wizards-bg">
+  <section id="magos" class="roster-bg">
     <div class="wrap">
-      <span class="kicker">Escolha seu mago</span>
       <h2>Cinco jeitos de empurrar</h2>
       <p class="intro">Tem mago fácil para começar e mago cheio de truques para quem gosta de desafio.</p>
-      <div class="wizards">
-        <article class="wizard" style="--c:#e8641b"><img src="/img/pyromancer.webp" alt="Piromante, de chapéu laranja e uma chama na mão" width="288" height="288" loading="lazy"><div><h3>Piromante</h3><p class="role">Fácil de aprender</p><p>Empurra forte de longe com bolas de fogo e meteoros.</p></div></article>
-        <article class="wizard" style="--c:#3f9a3a"><img src="/img/guardian.webp" alt="Guardião, com um capacete de torre de castelo" width="288" height="288" loading="lazy"><div><h3>Guardião</h3><p class="role">Defesa</p><p>Pesado e firme. Aguenta os golpes e devolve o empurrão.</p></div></article>
-        <article class="wizard" style="--c:#1f9bb0"><img src="/img/storm.webp" alt="Tempestade, de capuz azul com raios" width="288" height="288" loading="lazy"><div><h3>Tempestade</h3><p class="role">Rapidez</p><p>Rápida e escorregadia. Joga os outros na lava por onde ninguém espera.</p></div></article>
-        <article class="wizard" style="--c:#7a3fc0"><img src="/img/chrono.webp" alt="Cronomante, de cartola roxa com um relógio" width="288" height="288" loading="lazy"><div><h3>Cronomante</h3><p class="role">Controle</p><p>Troca de lugar, volta no tempo e puxa todo mundo para o meio.</p></div></article>
-        <article class="wizard" style="--c:#d63f8c"><img src="/img/illusionist.webp" alt="Ilusionista, com óculos de estrela e cartola rosa" width="288" height="288" loading="lazy"><div><h3>Ilusionista</h3><p class="role">Truques</p><p>Clones, minas e espelhos. Ninguém sabe o que vem depois.</p></div></article>
-      </div>
+      <ul class="roster">
+        <li style="--c:#e8641b"><img src="/img/pyromancer.webp" alt="Piromante, de chapéu laranja e uma chama na mão" width="288" height="288" loading="lazy"><h3>Piromante</h3><p class="role">Fácil de aprender</p><p>Empurra forte de longe com bolas de fogo e meteoros.</p></li>
+        <li style="--c:#3f9a3a"><img src="/img/guardian.webp" alt="Guardião, com um capacete de torre de castelo" width="288" height="288" loading="lazy"><h3>Guardião</h3><p class="role">Defesa</p><p>Pesado e firme. Aguenta os golpes e devolve o empurrão.</p></li>
+        <li style="--c:#1f9bb0"><img src="/img/storm.webp" alt="Tempestade, de capuz azul com raios" width="288" height="288" loading="lazy"><h3>Tempestade</h3><p class="role">Rapidez</p><p>Rápida e escorregadia. Joga os outros na lava por onde ninguém espera.</p></li>
+        <li style="--c:#7a3fc0"><img src="/img/chrono.webp" alt="Cronomante, de cartola roxa com um relógio" width="288" height="288" loading="lazy"><h3>Cronomante</h3><p class="role">Controle</p><p>Troca de lugar, volta no tempo e puxa todo mundo para o meio.</p></li>
+        <li style="--c:#d63f8c"><img src="/img/illusionist.webp" alt="Ilusionista, com óculos de estrela e cartola rosa" width="288" height="288" loading="lazy"><h3>Ilusionista</h3><p class="role">Truques</p><p>Clones, minas e espelhos. Ninguém sabe o que vem depois.</p></li>
+      </ul>
     </div>
   </section>
 
   <section id="modos">
     <div class="wrap modes">
-      <div class="shot tilt-left"><img src="/img/pt-3.webp" alt="Partida no Arquipélago: ilhas de grama ligadas por pontes no meio do mar" width="1280" height="720" loading="lazy"></div>
+      <div class="shot"><img src="/img/pt-3.webp" alt="Partida no Arquipélago: ilhas de grama ligadas por pontes no meio do mar" width="1280" height="720" loading="lazy"></div>
       <div>
-        <span class="kicker">Modos e arenas</span>
         <h2>Cada partida é diferente</h2>
         <h3 class="small">6 modos</h3>
         <ul class="chips">
@@ -113,15 +111,14 @@
 
   <section id="pais" class="parents-bg">
     <div class="wrap">
-      <span class="kicker">Para os pais</span>
       <h2>Feito para crianças jogarem tranquilas</h2>
       <p class="intro">As roupas só mudam o visual: ninguém fica mais forte pagando.</p>
-      <div class="promises">
-        <div class="promise"><div class="icon" aria-hidden="true">🚫</div><h3>Sem anúncios</h3><p>Nenhuma propaganda no meio da partida nem fora dela.</p></div>
-        <div class="promise"><div class="icon" aria-hidden="true">🤐</div><h3>Sem conversa</h3><p>Não existe chat entre jogadores, nem por texto nem por voz.</p></div>
-        <div class="promise"><div class="icon" aria-hidden="true">🎁</div><h3>Sem caixas surpresa</h3><p>Nada é sorteado. Quem compra sabe exatamente o que leva.</p></div>
-        <div class="promise"><div class="icon" aria-hidden="true">🔒</div><h3>Senha dos pais</h3><p>Toda compra pede a senha da Área dos pais.</p></div>
-      </div>
+      <ul class="checks">
+        <li><div><h3>Sem anúncios</h3><p>Nenhuma propaganda no meio da partida nem fora dela.</p></div></li>
+        <li><div><h3>Sem conversa</h3><p>Não existe chat entre jogadores, nem por texto nem por voz.</p></div></li>
+        <li><div><h3>Sem caixas surpresa</h3><p>Nada é sorteado. Quem compra sabe exatamente o que leva.</p></div></li>
+        <li><div><h3>Senha dos pais</h3><p>Toda compra pede a senha da Área dos pais.</p></div></li>
+      </ul>
       <p class="more">O jogo não pede nome de verdade, e-mail nem idade. <a href="/politica-de-privacidade/">Leia a política de privacidade</a>.</p>
     </div>
   </section>

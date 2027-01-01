@@ -1,4 +1,5 @@
-/* Maguinhos site: landing (/, /en/) and privacy pages. Same colors as the game's menu. */
+/* Maguinhos site: landing (/, /en/) and privacy pages.
+   Colors come from the key art (sky), the game's UI (purple ink, sun yellow) and the lava. */
 @font-face {
   font-family: "Fredoka Caps";
   src: url("/fonts/FredokaCaps.ttf") format("truetype");
@@ -6,19 +7,18 @@
 }
 
 :root {
+  --sky-top: #6fc3fb;
+  --sky: #bfe4ff;
+  --sky-pale: #eaf6ff;
   --ink: #2b1a5e;
-  --ink-soft: #4f3f86;
+  --ink-soft: #4d3d84;
   --purple: #5b3fd0;
   --purple-deep: #3a248f;
-  --yellow: #ffd23a;
-  --yellow-deep: #c98a00;
-  --lava: #ff6a1a;
+  --sun: #ffd23a;
+  --sun-deep: #c98a00;
+  --lava: #ff5a14;
   --lava-hot: #ffb12e;
-  --sky: #bfe6ff;
-  --cream: #fff8ec;
-  --card: #ffffff;
-  --radius: 22px;
-  --shadow: 0 6px 0 rgba(43, 26, 94, .18);
+  --display: "Fredoka Caps", ui-rounded, system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -27,28 +27,21 @@ html, body { overflow-x: hidden; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--cream);
-  font: 1.08rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--sky-pale);
+  font: 1.08rem/1.6 ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--purple); }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
 
-.display, h1, h2, h3, .button, .chip, .step-n, .nav a {
-  font-family: "Fredoka Caps", system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: .02em;
-}
-
-/* Thick outlined title, like the store cover. */
-.outlined {
-  color: var(--yellow);
-  -webkit-text-stroke: .16em var(--purple-deep);
-  paint-order: stroke fill;
-  text-shadow: 0 .09em 0 var(--purple-deep);
-}
+h1, h2, h3, .button, .chip, .step-n, .tag { font-family: var(--display); font-weight: 600; letter-spacing: .02em; }
+h2 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.05; margin: 0 0 1rem; }
+h3 { line-height: 1.15; }
 
 .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.intro { max-width: 38rem; color: var(--ink-soft); font-size: 1.15rem; margin: 0 0 2.4rem; }
 
 /* ---------- Top bar ---------- */
 .nav {
@@ -56,144 +49,130 @@ a { color: var(--purple); }
   display: flex; justify-content: space-between; align-items: center;
   padding: 1rem 1.25rem;
 }
-.nav .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
-.nav .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.nav .brand img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 3px 0 rgba(43,26,94,.25); }
 .nav .lang {
-  color: #fff; text-decoration: none; font-size: .95rem;
-  background: rgba(43, 26, 94, .55); padding: .45rem .9rem; border-radius: 999px;
-  backdrop-filter: blur(6px);
+  color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem;
+  background: rgba(255,255,255,.7); padding: .45rem .95rem; border-radius: 999px;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: title in the sky, the wizards below on their stage ---------- */
 .hero {
-  position: relative; min-height: min(100vh, 900px);
-  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center;
-  padding: 4.2rem 1.25rem 0; overflow: hidden; isolation: isolate;
-  background: var(--sky) url("/img/key-art.webp") center 30% / cover no-repeat;
+  position: relative; text-align: center;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
+  background: linear-gradient(var(--sky-top), var(--sky) 70%);
+  padding-top: clamp(4.5rem, 8vw, 6rem);
 }
-@media (max-width: 700px) {
-  .hero { background-image: url("/img/key-art-small.webp"); min-height: min(92svh, 780px); padding-top: 4.6rem; }
-  .hero-copy { padding-bottom: 4.2rem; }
-  .button { padding: .85rem 1.4rem; }
+.hero-copy { position: relative; z-index: 2; width: min(760px, 100% - 2.5rem); margin: 0 auto; }
+.hero h1 {
+  margin: 0; font-size: clamp(2.5rem, 11vw, 6.6rem); line-height: .95;
+  color: var(--sun);
+  -webkit-text-stroke: .16em var(--purple-deep); paint-order: stroke fill;
+  text-shadow: 0 .09em 0 var(--purple-deep);
 }
-.hero::after { /* fade the art into the lava band */
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(to bottom, rgba(43,26,94,.18) 0%, rgba(43,26,94,0) 22%, rgba(43,26,94,0) 55%, rgba(43,26,94,.6) 75%, rgba(43,26,94,.9) 100%);
-}
-.hero-title { grid-row: 1; }
-.hero-copy { grid-row: 3; max-width: 760px; padding-bottom: 5rem; }
-.hero h1 { margin: 0; font-size: clamp(2.3rem, 12vw, 7.2rem); line-height: .95; }
-.hero h1.long { font-size: clamp(2rem, 9vw, 6.2rem); }
+.hero h1.long { font-size: clamp(2.1rem, 8.6vw, 5.6rem); }
 .hero .tag {
-  display: block; margin-top: .35rem;
-  font-family: "Fredoka Caps", system-ui, sans-serif; font-weight: 600;
-  font-size: clamp(1.5rem, 4.5vw, 2.6rem); color: #fff;
+  display: block; margin-top: .4rem; font-size: clamp(1.4rem, 4vw, 2.3rem); color: #fff;
   -webkit-text-stroke: .14em var(--purple-deep); paint-order: stroke fill;
 }
-.hero .lead {
-  color: #fff; font-size: clamp(1.08rem, 2.4vw, 1.3rem); margin: 0 auto 1.4rem; max-width: 34rem;
-  text-shadow: 0 2px 6px rgba(0,0,0,.45);
+.hero .lead { font-size: clamp(1.08rem, 2.2vw, 1.28rem); color: var(--ink); max-width: 33rem; margin: 1.1rem auto 1.5rem; }
+.hero .facts { margin: .9rem 0 0; color: var(--ink-soft); font-size: .98rem; position: relative; z-index: 3; }
+@media (min-width: 761px) and (max-height: 820px) {
+  .hero { padding-top: 3.6rem; }
+  .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+  .hero .lead { margin: .7rem auto 1.1rem; }
 }
-.facts { color: #fff; opacity: .95; font-size: .98rem; margin-top: .9rem; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+/* The art takes whatever height is left, so the hero fills the screen on any monitor. */
+.stage { position: relative; flex: 1 1 auto; min-height: 320px; margin-top: clamp(-3rem, -3vw, -1rem); }
+.stage img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 58%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+}
 
 /* Chunky game button */
 .button {
   display: inline-flex; align-items: center; gap: .7rem;
-  background: var(--yellow); color: var(--ink);
-  font-size: clamp(1.15rem, 3vw, 1.45rem); text-decoration: none;
-  padding: .95rem 1.7rem; border-radius: 18px;
-  box-shadow: 0 6px 0 var(--yellow-deep), 0 10px 24px rgba(0,0,0,.25);
-  transition: transform .12s ease, box-shadow .12s ease;
+  background: var(--sun); color: var(--ink); text-decoration: none;
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  padding: .9rem 1.6rem; border-radius: 18px;
+  box-shadow: 0 6px 0 var(--sun-deep), 0 12px 24px rgba(43,26,94,.22);
 }
-.button:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--yellow-deep), 0 14px 28px rgba(0,0,0,.28); }
-.button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--yellow-deep); }
-.button svg { width: 1.5em; height: 1.5em; flex: none; }
-.button small { display: block; font-size: .62em; opacity: .75; line-height: 1; }
+.button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sun-deep); }
+.button svg { width: 1.45em; height: 1.45em; flex: none; }
 .button span { text-align: left; line-height: 1.1; }
+.button small { display: block; font-size: .6em; opacity: .75; }
 
-/* ---------- Lava band ---------- */
-/* Wavy edge: transparent on top, solid lava at the bottom (hero bottom and above the footer). */
-.lava { position: relative; height: 70px; overflow: hidden; margin-bottom: -1px; }
-.hero .lava { position: absolute; left: 0; right: 0; bottom: 0; }
-.lava svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; animation: flow 14s linear infinite; }
-.lava .back { fill: var(--lava-hot); animation-duration: 22s; animation-direction: reverse; }
+/* ---------- Lava: the one moving thing on the page ---------- */
+.lava { position: relative; height: 72px; overflow: hidden; margin-bottom: -1px; }
+.stage .lava { position: absolute; left: 0; right: 0; bottom: 0; }
+.lava svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; }
+.lava .back { fill: var(--lava-hot); }
 .lava .front { fill: var(--lava); }
+.stage .lava svg { animation: flow 16s linear infinite; }
+.stage .lava .back { animation-duration: 24s; animation-direction: reverse; }
 @keyframes flow { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .lava svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .stage .lava svg { animation: none; } }
+.lava-edge { height: 28px; background: var(--lava); }
 
-/* ---------- Sections ---------- */
-section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
-.kicker { display: inline-block; color: var(--purple); font-family: "Fredoka Caps", system-ui, sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: .08em; }
-h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: .2rem 0 1rem; color: var(--ink); }
-.intro { max-width: 40rem; color: var(--ink-soft); font-size: 1.15rem; margin: 0 0 2.4rem; }
-
-/* How to play */
-.how { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
-.steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+/* ---------- How to play (a real sequence, so it is numbered) ---------- */
+.how { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; }
+.steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
 .step-n {
-  width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center;
-  background: var(--purple); color: #fff; font-size: 1.4rem; box-shadow: 0 4px 0 var(--purple-deep);
+  width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lava); color: #fff; font-size: 1.35rem; box-shadow: 0 4px 0 #b93a00;
 }
-.steps h3 { margin: .2rem 0 .15rem; font-size: 1.35rem; }
+.steps h3 { margin: .25rem 0 .2rem; font-size: 1.35rem; }
 .steps p { margin: 0; color: var(--ink-soft); }
 .shot {
-  border-radius: var(--radius); overflow: hidden; border: 6px solid #fff;
-  box-shadow: 0 0 0 3px var(--purple), 0 18px 40px rgba(43,26,94,.28);
-  transform: rotate(1.2deg); background: #fff;
+  border-radius: 20px; overflow: hidden; border: 6px solid #fff; background: #fff;
+  box-shadow: 0 0 0 3px var(--purple), 0 16px 36px rgba(43,26,94,.25);
 }
-.shot.tilt-left { transform: rotate(-1.2deg); }
+.how .shot { transform: rotate(1.2deg); }
 
-/* Wizards */
-.wizards-bg { background: linear-gradient(#efe6ff, #fff8ec); }
-.wizards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-.wizard {
-  background: var(--card); border-radius: var(--radius); overflow: hidden; text-align: center;
-  box-shadow: var(--shadow); border: 3px solid var(--c, var(--purple));
-  transition: transform .15s ease;
+/* ---------- Wizards: round portraits, like the picker in the game ---------- */
+.roster-bg { background: #fff; }
+.roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem 1.2rem; text-align: center; }
+.roster img {
+  width: min(170px, 100%); aspect-ratio: 1; object-fit: cover; margin: 0 auto .9rem;
+  border-radius: 50%; border: 6px solid var(--c); box-shadow: 0 6px 0 rgba(43,26,94,.2);
+  background: var(--sky-pale);
 }
-.wizard:hover { transform: translateY(-6px) rotate(-1deg); }
-.wizard img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff3; }
-.wizard div { padding: .8rem .8rem 1.1rem; }
-.wizard h3 { margin: 0; font-size: 1.3rem; color: var(--c); }
-.wizard .role { font-size: .82rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; margin: .15rem 0 .45rem; }
-.wizard p { margin: 0; font-size: .95rem; color: var(--ink-soft); line-height: 1.4; }
+.roster h3 { margin: 0; font-size: 1.35rem; color: var(--c); }
+.roster .role { margin: .1rem 0 .4rem; font-weight: 700; font-size: .9rem; color: var(--ink); }
+.roster p { margin: 0; font-size: .96rem; color: var(--ink-soft); line-height: 1.45; }
 
-/* Modes and arenas */
-.modes { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
-.chip {
-  background: var(--c, var(--purple)); color: #fff; padding: .5rem 1rem; border-radius: 14px;
-  box-shadow: 0 4px 0 rgba(0,0,0,.18); font-size: 1.05rem;
+/* ---------- Modes and arenas ---------- */
+.modes { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.modes .shot { transform: rotate(-1.2deg); }
+h3.small { font-size: 1.15rem; margin: 0 0 .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+.chip { background: var(--c); color: #fff; padding: .45rem .95rem; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.2); font-size: 1.02rem; }
+.chips.arenas .chip { background: #fff; color: var(--ink); box-shadow: 0 0 0 3px var(--ink), 0 5px 0 3px var(--ink); }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 3.2rem; }
+.gallery .shot { border-width: 4px; box-shadow: 0 0 0 3px var(--purple), 0 8px 20px rgba(43,26,94,.18); }
+
+/* ---------- Parents ---------- */
+.parents-bg { background: var(--purple); color: #fff; }
+.parents-bg h2 { color: #fff; }
+.parents-bg .intro { color: #e3dbff; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 2.2rem; }
+.checks li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
+.checks li::before {
+  content: ""; width: 2rem; height: 2rem; border-radius: 50%; margin-top: .1rem;
+  background: var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232b1a5e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat;
 }
-.chips.arenas .chip { background: #fff; color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
-h3.small { font-size: 1.2rem; margin: 0 0 .7rem; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
-.gallery .shot { transform: none; border-width: 4px; box-shadow: 0 0 0 3px var(--purple), 0 10px 24px rgba(43,26,94,.2); }
+.checks h3 { margin: 0 0 .2rem; font-size: 1.25rem; color: var(--sun); }
+.checks p { margin: 0; color: #e3dbff; }
+.parents-bg .more { margin: 2.4rem 0 0; color: #e3dbff; }
+.parents-bg .more a { color: var(--sun); font-weight: 700; }
 
-/* Parents */
-.parents-bg { background: var(--purple); color: #fff; position: relative; }
-.parents-bg h2, .parents-bg .kicker { color: #fff; }
-.parents-bg .kicker { opacity: .8; }
-.parents-bg .intro { color: #e4dcff; }
-.promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.promise {
-  background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.22);
-  border-radius: var(--radius); padding: 1.3rem;
-}
-.promise .icon { font-size: 2rem; line-height: 1; }
-.promise h3 { margin: .7rem 0 .3rem; font-size: 1.2rem; color: var(--yellow); }
-.promise p { margin: 0; color: #e4dcff; font-size: .97rem; }
-.parents-bg .more { margin: 2rem 0 0; }
-.parents-bg .more a { color: var(--yellow); }
-
-/* Final call */
+/* ---------- Final call and footer ---------- */
 .final { text-align: center; }
-.final h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
-.final .button { margin-top: .6rem; }
-
-/* Footer */
-footer { background: var(--lava); color: #3b1200; padding: 1.2rem 0 2.2rem; }
+.final h2 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); }
+footer { background: var(--lava); color: #3b1200; padding: .6rem 0 2.2rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; justify-content: space-between; align-items: center; }
 footer a { color: #3b1200; font-weight: 700; }
 footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
@@ -201,23 +180,25 @@ footer p { margin: 0; font-size: .92rem; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .wizards { grid-template-columns: repeat(3, 1fr); }
-  .promises { grid-template-columns: repeat(2, 1fr); }
+  .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .checks { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
   .how, .modes { grid-template-columns: 1fr; }
   .modes .shot { order: -1; }
-  .wizards { grid-template-columns: repeat(2, 1fr); }
-  .wizards .wizard:last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; }
+  .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roster h3 { font-size: clamp(1rem, 5vw, 1.3rem); }
+  .roster li:last-child { grid-column: 1 / -1; max-width: 60%; justify-self: center; }
   .gallery { grid-template-columns: 1fr; }
-  .promises { grid-template-columns: 1fr; }
+  .checks { grid-template-columns: 1fr; }
+  .stage img { object-position: 50% 52%; }
 }
 
-/* ---------- Text pages (privacy) ---------- */
+/* ---------- Text pages (privacy, 404) ---------- */
 .doc-top { background: var(--purple); padding: 1rem 0; }
 .doc-top .wrap { display: flex; justify-content: space-between; align-items: center; }
 .doc-top a { color: #fff; text-decoration: none; }
-.doc-top .brand { display: flex; align-items: center; gap: .6rem; font-family: "Fredoka Caps", system-ui, sans-serif; font-weight: 600; font-size: 1.3rem; }
+.doc-top .brand { display: flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 600; font-size: 1.3rem; }
 .doc-top .brand img { width: 38px; height: 38px; border-radius: 10px; }
 .doc { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 .doc h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 1rem; color: var(--purple-deep); line-height: 1.1; }
