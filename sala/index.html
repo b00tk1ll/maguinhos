@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Invitation page: https://maguinhos.com.br/sala/#s=<room>&r=<port>&p=<password>
+     (NetLobby.invite_link). On Android it opens the game in the room (maguinhos://sala?...,
+     addons/invite_link) or, without the game, its Play Store page. Published as sala/index.html
+     in the repository b00tk1ll/maguinhos (GitHub Pages, domain maguinhos.com.br). Nothing is sent anywhere: the room
+     goes after "#". -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maguinhos: convite</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(#5b3fd0, #2a1b6e); color: #fff;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+  main { max-width: 420px; padding: 28px; }
+  h1 { font-size: 2.2em; margin: 0 0 8px; letter-spacing: 1px; }
+  .room { font-size: 1.4em; font-weight: 700; background: rgba(255,255,255,.15);
+          border-radius: 14px; padding: 12px; margin: 18px 0; word-break: break-word; }
+  a.button { display: block; background: #ffb52e; color: #3a2200; font-weight: 800; font-size: 1.3em;
+             text-decoration: none; border-radius: 16px; padding: 16px; margin: 18px 0 10px;
+             box-shadow: 0 5px 0 #c27a00; }
+  p { line-height: 1.45; }
+  .small { opacity: .8; font-size: .95em; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">MAGUINHOS</h1>
+  <p id="lead">Seu amigo chamou você para a sala</p>
+  <div class="room" id="room">?</div>
+  <a class="button" id="open" href="#">Entrar na sala</a>
+  <p class="small" id="help">Não abriu? Abra o Maguinhos, toque em Online e entre nessa sala.</p>
+</main>
+<script>
+(function () {
+  var STORE = "https://play.google.com/store/apps/details?id=com.maguinhos.game";
+  var en = !/^pt/i.test(navigator.language || "pt");
+  var values = {};
+  location.hash.replace(/^#/, "").split("&").forEach(function (pair) {
+    var i = pair.indexOf("=");
+    if (i > 0) {
+      try { values[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1)); } catch (e) {}
+    }
+  });
+  var room = values.s || "";
+  var password = values.p || "";
+  if (en) {
+    document.documentElement.lang = "en";
+    document.title = "Bumpy Wizards: invitation";
+    document.getElementById("title").textContent = "BUMPY WIZARDS";
+    document.getElementById("lead").textContent = "Your friend invited you to the room";
+    document.getElementById("open").textContent = "Join the room";
+    document.getElementById("help").textContent = "Did not open? Open the game, tap Online and join this room.";
+  }
+  document.getElementById("room").textContent = room + (password ? (en ? " (password: " : " (senha: ") + password + ")" : "");
+  // Rebuilt from the values: a link made by someone else cannot add its own "#Intent;...".
+  var port = String(parseInt(values.r, 10) || 0);
+  var query = "s=" + encodeURIComponent(room) + "&r=" + port + (password ? "&p=" + encodeURIComponent(password) : "");
+  var android = /android/i.test(navigator.userAgent);
+  var link = android
+    ? "intent://sala?" + query + "#Intent;scheme=maguinhos;package=com.maguinhos.game;S.browser_fallback_url=" + encodeURIComponent(STORE) + ";end"
+    : STORE;
+  document.getElementById("open").href = link;
+  if (android && room) {
+    location.href = link;
+  }
+})();
+</script>
+</body>
+</html>
