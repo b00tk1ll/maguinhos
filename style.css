@@ -1,0 +1,226 @@
+/* Maguinhos site: landing (/, /en/) and privacy pages. Same colors as the game's menu. */
+@font-face {
+  font-family: "Fredoka Caps";
+  src: url("/fonts/FredokaCaps.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #2b1a5e;
+  --ink-soft: #4f3f86;
+  --purple: #5b3fd0;
+  --purple-deep: #3a248f;
+  --yellow: #ffd23a;
+  --yellow-deep: #c98a00;
+  --lava: #ff6a1a;
+  --lava-hot: #ffb12e;
+  --sky: #bfe6ff;
+  --cream: #fff8ec;
+  --card: #ffffff;
+  --radius: 22px;
+  --shadow: 0 6px 0 rgba(43, 26, 94, .18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: hidden; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font: 1.08rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--purple); }
+
+.display, h1, h2, h3, .button, .chip, .step-n, .nav a {
+  font-family: "Fredoka Caps", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* Thick outlined title, like the store cover. */
+.outlined {
+  color: var(--yellow);
+  -webkit-text-stroke: .16em var(--purple-deep);
+  paint-order: stroke fill;
+  text-shadow: 0 .09em 0 var(--purple-deep);
+}
+
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+/* ---------- Top bar ---------- */
+.nav {
+  position: absolute; inset: 0 0 auto; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.25rem;
+}
+.nav .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.nav .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.nav .lang {
+  color: #fff; text-decoration: none; font-size: .95rem;
+  background: rgba(43, 26, 94, .55); padding: .45rem .9rem; border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: min(100vh, 900px);
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center;
+  padding: 4.2rem 1.25rem 0; overflow: hidden; isolation: isolate;
+  background: var(--sky) url("/img/key-art.webp") center 30% / cover no-repeat;
+}
+@media (max-width: 700px) {
+  .hero { background-image: url("/img/key-art-small.webp"); min-height: min(92svh, 780px); padding-top: 4.6rem; }
+  .hero-copy { padding-bottom: 4.2rem; }
+  .button { padding: .85rem 1.4rem; }
+}
+.hero::after { /* fade the art into the lava band */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom, rgba(43,26,94,.18) 0%, rgba(43,26,94,0) 22%, rgba(43,26,94,0) 55%, rgba(43,26,94,.6) 75%, rgba(43,26,94,.9) 100%);
+}
+.hero-title { grid-row: 1; }
+.hero-copy { grid-row: 3; max-width: 760px; padding-bottom: 5rem; }
+.hero h1 { margin: 0; font-size: clamp(2.3rem, 12vw, 7.2rem); line-height: .95; }
+.hero h1.long { font-size: clamp(2rem, 9vw, 6.2rem); }
+.hero .tag {
+  display: block; margin-top: .35rem;
+  font-family: "Fredoka Caps", system-ui, sans-serif; font-weight: 600;
+  font-size: clamp(1.5rem, 4.5vw, 2.6rem); color: #fff;
+  -webkit-text-stroke: .14em var(--purple-deep); paint-order: stroke fill;
+}
+.hero .lead {
+  color: #fff; font-size: clamp(1.08rem, 2.4vw, 1.3rem); margin: 0 auto 1.4rem; max-width: 34rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+.facts { color: #fff; opacity: .95; font-size: .98rem; margin-top: .9rem; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+/* Chunky game button */
+.button {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: var(--yellow); color: var(--ink);
+  font-size: clamp(1.15rem, 3vw, 1.45rem); text-decoration: none;
+  padding: .95rem 1.7rem; border-radius: 18px;
+  box-shadow: 0 6px 0 var(--yellow-deep), 0 10px 24px rgba(0,0,0,.25);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--yellow-deep), 0 14px 28px rgba(0,0,0,.28); }
+.button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--yellow-deep); }
+.button svg { width: 1.5em; height: 1.5em; flex: none; }
+.button small { display: block; font-size: .62em; opacity: .75; line-height: 1; }
+.button span { text-align: left; line-height: 1.1; }
+
+/* ---------- Lava band ---------- */
+/* Wavy edge: transparent on top, solid lava at the bottom (hero bottom and above the footer). */
+.lava { position: relative; height: 70px; overflow: hidden; margin-bottom: -1px; }
+.hero .lava { position: absolute; left: 0; right: 0; bottom: 0; }
+.lava svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; animation: flow 14s linear infinite; }
+.lava .back { fill: var(--lava-hot); animation-duration: 22s; animation-direction: reverse; }
+.lava .front { fill: var(--lava); }
+@keyframes flow { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .lava svg { animation: none; } }
+
+/* ---------- Sections ---------- */
+section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.kicker { display: inline-block; color: var(--purple); font-family: "Fredoka Caps", system-ui, sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: .08em; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: .2rem 0 1rem; color: var(--ink); }
+.intro { max-width: 40rem; color: var(--ink-soft); font-size: 1.15rem; margin: 0 0 2.4rem; }
+
+/* How to play */
+.how { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+.steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.step-n {
+  width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--purple); color: #fff; font-size: 1.4rem; box-shadow: 0 4px 0 var(--purple-deep);
+}
+.steps h3 { margin: .2rem 0 .15rem; font-size: 1.35rem; }
+.steps p { margin: 0; color: var(--ink-soft); }
+.shot {
+  border-radius: var(--radius); overflow: hidden; border: 6px solid #fff;
+  box-shadow: 0 0 0 3px var(--purple), 0 18px 40px rgba(43,26,94,.28);
+  transform: rotate(1.2deg); background: #fff;
+}
+.shot.tilt-left { transform: rotate(-1.2deg); }
+
+/* Wizards */
+.wizards-bg { background: linear-gradient(#efe6ff, #fff8ec); }
+.wizards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.wizard {
+  background: var(--card); border-radius: var(--radius); overflow: hidden; text-align: center;
+  box-shadow: var(--shadow); border: 3px solid var(--c, var(--purple));
+  transition: transform .15s ease;
+}
+.wizard:hover { transform: translateY(-6px) rotate(-1deg); }
+.wizard img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff3; }
+.wizard div { padding: .8rem .8rem 1.1rem; }
+.wizard h3 { margin: 0; font-size: 1.3rem; color: var(--c); }
+.wizard .role { font-size: .82rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; margin: .15rem 0 .45rem; }
+.wizard p { margin: 0; font-size: .95rem; color: var(--ink-soft); line-height: 1.4; }
+
+/* Modes and arenas */
+.modes { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+.chip {
+  background: var(--c, var(--purple)); color: #fff; padding: .5rem 1rem; border-radius: 14px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.18); font-size: 1.05rem;
+}
+.chips.arenas .chip { background: #fff; color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+h3.small { font-size: 1.2rem; margin: 0 0 .7rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+.gallery .shot { transform: none; border-width: 4px; box-shadow: 0 0 0 3px var(--purple), 0 10px 24px rgba(43,26,94,.2); }
+
+/* Parents */
+.parents-bg { background: var(--purple); color: #fff; position: relative; }
+.parents-bg h2, .parents-bg .kicker { color: #fff; }
+.parents-bg .kicker { opacity: .8; }
+.parents-bg .intro { color: #e4dcff; }
+.promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.promise {
+  background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.22);
+  border-radius: var(--radius); padding: 1.3rem;
+}
+.promise .icon { font-size: 2rem; line-height: 1; }
+.promise h3 { margin: .7rem 0 .3rem; font-size: 1.2rem; color: var(--yellow); }
+.promise p { margin: 0; color: #e4dcff; font-size: .97rem; }
+.parents-bg .more { margin: 2rem 0 0; }
+.parents-bg .more a { color: var(--yellow); }
+
+/* Final call */
+.final { text-align: center; }
+.final h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.final .button { margin-top: .6rem; }
+
+/* Footer */
+footer { background: var(--lava); color: #3b1200; padding: 1.2rem 0 2.2rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; justify-content: space-between; align-items: center; }
+footer a { color: #3b1200; font-weight: 700; }
+footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+footer p { margin: 0; font-size: .92rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .wizards { grid-template-columns: repeat(3, 1fr); }
+  .promises { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .how, .modes { grid-template-columns: 1fr; }
+  .modes .shot { order: -1; }
+  .wizards { grid-template-columns: repeat(2, 1fr); }
+  .wizards .wizard:last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; }
+  .gallery { grid-template-columns: 1fr; }
+  .promises { grid-template-columns: 1fr; }
+}
+
+/* ---------- Text pages (privacy) ---------- */
+.doc-top { background: var(--purple); padding: 1rem 0; }
+.doc-top .wrap { display: flex; justify-content: space-between; align-items: center; }
+.doc-top a { color: #fff; text-decoration: none; }
+.doc-top .brand { display: flex; align-items: center; gap: .6rem; font-family: "Fredoka Caps", system-ui, sans-serif; font-weight: 600; font-size: 1.3rem; }
+.doc-top .brand img { width: 38px; height: 38px; border-radius: 10px; }
+.doc { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.doc h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 1rem; color: var(--purple-deep); line-height: 1.1; }
+.doc h2 { font-size: 1.35rem; margin: 2.2rem 0 .6rem; color: var(--purple); }
+.doc a { overflow-wrap: anywhere; }
+.doc li { margin: .3rem 0; }
